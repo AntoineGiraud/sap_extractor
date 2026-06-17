@@ -1,4 +1,5 @@
 import polars as pl
+from ..application.sap_port import SAPExtractorPort
 
 def extract_sap_table(extractor: SAPExtractorPort, table_name: str, output_parquet: str):
     """

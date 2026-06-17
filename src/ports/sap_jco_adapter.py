@@ -1,6 +1,7 @@
 import os
 import jpype
 from typing import Dict, List, Iterator, Optional
+from ..application.sap_port import SAPExtractorPort
 
 class SAPJCoAdapter(SAPExtractorPort):
     """

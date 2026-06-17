@@ -1,4 +1,4 @@
-# 🚀 SAP Extractor
+# 🚀 SAP rfc Extractor
 
 ## 📖 Présentation du projet
 
@@ -10,13 +10,47 @@ Le moteur métier est totalement agnostique de la connexion réseau et supporte 
 1. **Adaptateur Java (SAP JCo 3.1)** : Approche industrielle recommandée. Utilise une JVM encapsulée via `JPype`. Zéro compilation.
 2. **Adaptateur C Natif (pyRFC)** : Approche bas niveau utilisant le SDK C NetWeaver de SAP.
 
+
+---
+
+## 🚀 Démarrage Rapide
+
+1. Clonez ce dépôt.
+2. Installez les dépendances Python via `uv` :
+   ```bash
+   # Installation standard de Polars et JPype (pour l'adaptateur Java)
+   uv sync
+
+   # SI ET SEULEMENT SI vous avez configuré le SDK C (Option 2)
+   # (pyRFC étant décommissionné de PyPI, il faut forcer la version yanked 3.3.1)
+   uv add pyrfc==3.3.1
+4. initialisez votre fichier `.env` (non versionné / `.gitignore`)
+5. renseignez vous sur le fonctionnement de la cli
+   ```bash
+   uv run main.py --help
+   ```
+   ![cli_help](./cli_help.png)
+6. lancez un export
+   ```bash
+   uv run main.py MARA
+   uv run main.py KNA1 --output-dir ./data/exports
+   uv run main.py VBAK --output-dir ./data/exports --connector pyrfc
+   uv run main.py VBAK -o .data/exports -c pyrfc
+   ```
+
 ---
 
 ## 🛠️ Prérequis Globaux
 
 - **uv** (Package manager Python ultra-rapide).
-- **Python** 3.10 ou supérieur.
 - **Un compte SAP S-User** valide pour accéder au portail de téléchargement SAP (Software Downloads).
+- choisir l'adapteur rfc SAP
+  - java jco
+    - récupérer le `sapjco3.jar`
+    - avoir java d'installé
+  - pyrfc
+    - récupérer `SAP NetWeaver RFC SDK 7.50`
+      compiler C local se basant sur le SDK natif de SAP
 
 ---
 
@@ -64,22 +98,3 @@ Le système d'exploitation doit savoir où se trouvent les librairies natives (`
   3. Lancez la commande `sudo ldconfig`.
 - **Windows** :
   Ajoutez `C:\SAP\nwrfcsdk\lib` à votre variable d'environnement système `PATH`.
-
----
-
-## 🚀 Démarrage Rapide
-
-1. Clonez ce dépôt.
-2. Installez les dépendances Python via `uv` :
-   ```bash
-   # Installation standard de Polars et JPype (pour l'adaptateur Java)
-   uv sync
-
-   # SI ET SEULEMENT SI vous avez configuré le SDK C (Option 2)
-   # (pyRFC étant décommissionné de PyPI, il faut forcer la version yanked 3.3.1)
-   uv add pyrfc==3.3.1
-4. initialisez votre fichier .env (non versionné / `.gitignore`)
-3. lancez
-   ```bash
-   uv run --env-file .env main.py
-   ```
